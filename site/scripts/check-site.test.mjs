@@ -92,6 +92,21 @@ describe("pageProblems", () => {
     }
   });
 
+  it("reports a Consent Mode default that does not wait for the banner", () => {
+    const withDefault = (options) =>
+      page("<main><h1>A</h1></main>").replace(
+        "</head>",
+        `<script>gtag('consent','default',{analytics_storage:'denied'${options}});</script></head>`,
+      );
+    assert.deepEqual(pageProblems(parse(withDefault(""))), [
+      "Consent Mode default without wait_for_update: the first page_view goes out cookieless before the cookie banner's update",
+    ]);
+    assert.deepEqual(
+      pageProblems(parse(withDefault(",wait_for_update:1000"))),
+      [],
+    );
+  });
+
   it("reports a Google Tag Manager snippet, which the site does not use", () => {
     const gtm =
       "<script>j.src='https://www.googletagmanager.com/gtm.js?id=G'</script>";
@@ -161,6 +176,15 @@ describe("checkSite", () => {
       "index.html: broken link /p/missing/",
       "index.html: /elsewhere/ is outside /p/",
     ]);
+  });
+
+  it("prefixes a page's own problems with its file", () => {
+    const dir = mkdtempSync(join(tmpdir(), "site-page-"));
+    writeFileSync(join(dir, "index.html"), page("<main><h1>A</h1></main>", ""));
+    assert.deepEqual(checkSite(dir, "", tokensCss), [
+      "index.html: missing <html lang>",
+    ]);
+    rmSync(dir, { recursive: true, force: true });
   });
 
   it("finds CDN URLs with a fingerprinted name in built scripts", () => {

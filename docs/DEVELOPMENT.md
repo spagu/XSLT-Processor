@@ -260,9 +260,18 @@ cookie-consent`; see its README). `variables.cookie_consent` in
 `site/ssg.yaml` configures the banner; the theme writes it into every page
 with `/cookie-consent.js` and `.css`. The banner opens by itself in the EEA
 and the UK: the Pages Function `/api/consent/geo` answers from the visitor's
-country (without the Function, as in a local preview, it always opens). Google
-Analytics starts in Consent Mode v2 with storage denied. The policy page is `site/pages/cookie-policy.md`; list any new cookie
-there. ssg copies the worker's `functions/` into `site/public`, so the site is
+country (without the Function, as in a local preview, it always opens).
+Elsewhere `outsideRegion: grant` turns analytics on without a banner, and
+`gpc: honor` keeps it off for a browser that sends Global Privacy Control.
+Google Analytics starts in Consent Mode v2 with storage denied and
+`wait_for_update: 1000`, so its first page_view waits for the banner's update
+instead of going out cookieless (`check-site.mjs` fails a page whose default
+lacks it). The analytics category declares its `_ga*` cookies, which the banner
+deletes when analytics is rejected or withdrawn. The policy page is
+`site/pages/cookie-policy.md`; list any new cookie there and in the category's
+`cookies`. To update the worker, scaffold it again with the ssg version of the
+Site workflow (`SSG_VERSION`) and copy it over `site/workers/cookie-consent/`
+without its `test/` directory. ssg copies the worker's `functions/` into `site/public`, so the site is
 deployed from that directory (`make site-deploy`, and the Site workflow's
 `workingDirectory`), where wrangler builds the Functions.
 
