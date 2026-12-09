@@ -22,8 +22,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{/* Google Analytics 4 (gtag.js), variables.ga_id in site/ssg.yaml, in Consent
      Mode v2: every storage type is denied until the cookie banner (below)
-     grants the visitor's choice. */}}
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',{{ $c.Vars.ga_id }});</script>
+     grants the visitor's choice. wait_for_update holds the first hits for up
+     to 1 s: the banner is a deferred script and outside the EEA/UK asks
+     /api/consent/geo first, so without it the page_view always went out
+     cookieless before the update arrived. */}}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:1000});gtag('js',new Date());gtag('config',{{ $c.Vars.ga_id }});</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ $c.Vars.ga_id }}"></script>
 {{/* Cookie consent banner: ssg's cookie-consent worker, configured by
      variables.cookie_consent; see site/workers/cookie-consent/README.md. */}}

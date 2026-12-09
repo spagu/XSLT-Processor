@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Website: Google Analytics recorded almost nothing.** Visitors outside the EEA and the UK never see the cookie banner, and nothing granted analytics for them, so Google Analytics only sent cookieless pings, which its reports do not show; in the EEA and the UK the first page view went out before the banner's consent update even when the visitor had accepted. The banner now grants analytics where no consent is required (`outsideRegion: grant`), keeps it off for browsers that send Global Privacy Control (`gpc: honor`), and deletes the `_ga` cookies when analytics is rejected or withdrawn; the Consent Mode default waits up to 1 s for the banner (`wait_for_update`), and `check-site.mjs` fails a page without it. The cookie policy page says so.
+
+### Changed
+
+- **Website built with ssg 1.9.25** and its cookie-consent worker (consent update before gated scripts, `outsideRegion`, GPC, declared cookies, a geo answer that shows the banner when the country is unknown).
+
 ## [1.3.5] - 2026-11-13
 
 ### Fixed

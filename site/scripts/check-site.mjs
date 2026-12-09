@@ -97,6 +97,19 @@ export function pageProblems(doc) {
   if (!gtagLoaded || !scripts.some((s) => s.includes("gtag('config'"))) {
     problems.push("missing Google Analytics gtag.js in <head>");
   }
+  // The banner is a deferred script and asks /api/consent/geo first, so a
+  // default without wait_for_update lets gtag.js send page_view as denied.
+  if (
+    scripts.some(
+      (s) =>
+        s.includes("gtag('consent','default'") &&
+        !s.includes("wait_for_update"),
+    )
+  ) {
+    problems.push(
+      "Consent Mode default without wait_for_update: the first page_view goes out cookieless before the cookie banner's update",
+    );
+  }
   const gtm = [...doc.querySelectorAll("script, noscript")].some((el) =>
     /googletagmanager\.com\/(gtm\.js|ns\.html)/.test(
       el.getAttribute("src") ?? el.innerHTML,
