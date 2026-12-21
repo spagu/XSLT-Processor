@@ -43,8 +43,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   # Pinned ssg release and the SHA-256 of its linux-amd64 archive, taken from
   # the release's checksums.sha256. Update both together.
-  SSG_VERSION: "1.9.7"
-  SSG_SHA256: "1999ac5c976f4dab9512044dbd12a2c6b30dd73f521b42c18008fe119d4e5e33"
+  SSG_VERSION: "1.9.25"
+  SSG_SHA256: "ac9ca7f0149c01f7f403317363959a557134102804b27cf5fa81d7f45499b4d5"
   # Wrangler release used for the deployment; keep in sync with the Makefile.
   WRANGLER_VERSION: "4.144.0"
 

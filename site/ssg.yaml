@@ -91,12 +91,23 @@ variables:
   # Cookie banner (ssg's cookie-consent worker, keys as in its README). No
   # marketing category: the site runs no advertising. No audit log endpoint:
   # it needs a CONSENT_LOG KV namespace (see wrangler.snippet.toml).
+  # outsideRegion: grant: outside the EEA and the UK, where the geo endpoint
+  # says no consent is required, analytics runs with cookies without a banner
+  # (with the default "deny" GA4 only got cookieless pings, which its reports
+  # do not show). gpc: honor keeps analytics off for a browser that sends
+  # Global Privacy Control. The declared cookies are removed when analytics is
+  # rejected or withdrawn.
   cookie_consent:
     version: "1"
     policyUrl: /cookie-policy/
     position: bottom
     geoMode: edge
+    outsideRegion: grant
+    gpc: honor
+    gpcCategories: [analytics]
     expiryDays: 180
     categories:
       - { id: necessary, required: true }
-      - { id: analytics }
+      - id: analytics
+        cookies:
+          - { name: "_ga*", provider: Google Analytics 4, purpose: Counts visits and pages read, duration: 2 years }
